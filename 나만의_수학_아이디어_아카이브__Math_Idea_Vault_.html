@@ -4,41 +4,26 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>나만의 수학 아이디어 아카이브 | Math Idea Vault</title>
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Pretendard & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <!-- KaTeX CSS & JS for crisp math formulas -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-  <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
-
   <script>
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: {
-            sans: ['"Noto Sans KR"', 'Inter', 'sans-serif'],
-          },
+          fontFamily: { sans: ['"Noto Sans KR"', 'Inter', 'sans-serif'] },
           colors: {
-            brand: {
-              50: '#eef2ff',
-              100: '#e0e7ff',
-              500: '#6366f1',
-              600: '#4f46e5',
-              700: '#4338ca',
-              900: '#1e1b4b',
-            }
+            brand: { 50: '#eef2ff', 100: '#e0e7ff', 500: '#6366f1', 600: '#4f46e5', 700: '#4338ca', 900: '#1e1b4b' }
           }
         }
       }
     };
   </script>
-
   <style>
     body {
       font-family: 'Noto Sans KR', 'Inter', sans-serif;
@@ -48,60 +33,18 @@
       color: #0f172a;
       -webkit-tap-highlight-color: transparent;
     }
-
-    /* Custom scrollbar for filter chips */
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-
-    /* KaTeX typography polish */
-    .katex {
-      font-size: 1.03em;
-    }
-    .katex-display {
-      margin: 0.55em 0;
-      overflow-x: auto;
-      overflow-y: hidden;
-      padding: 0.25rem 0;
-    }
-
-    /* Smooth card transition */
-    .idea-card {
-      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
-    }
-    .idea-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.08);
-    }
-
-    /* Modal backdrop animation */
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-    @keyframes slideUp {
-      from { opacity: 0; transform: translateY(14px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    .modal-backdrop {
-      animation: fadeIn 0.18s ease-out;
-    }
-    .modal-panel {
-      animation: slideUp 0.22s ease-out;
-    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .katex { font-size: 1.03em; }
+    .katex-display { margin: 0.55em 0; overflow-x: auto; overflow-y: hidden; padding: 0.25rem 0; }
+    .idea-card { transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease; }
+    .idea-card:hover { transform: translateY(-2px); box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.08); }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
-
-  <!-- Top Sticky Header -->
   <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5">
       <div class="flex flex-wrap items-center justify-between gap-3">
-        <!-- Brand Logo & Title -->
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center shadow-md shadow-indigo-200">
             <i data-lucide="compass" class="w-5 h-5"></i>
@@ -109,1269 +52,526 @@
           <div>
             <div class="flex items-center gap-2">
               <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900">나만의 수학 아이디어 아카이브</h1>
-              <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">
-                STRATEGY VAULT
-              </span>
+              <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">2022 개정</span>
             </div>
-            <p class="text-xs text-slate-500">어떤 상황에서 무엇을 떠올릴 것인가 · 나만의 실전 행동강령</p>
+            <p class="text-xs text-slate-500">상황 → 행동 강령 아카이브 · 단원 커스텀 · 아이디어 선택 테스트</p>
           </div>
         </div>
 
-        <!-- Right Controls: Progress & Action Buttons -->
         <div class="flex items-center gap-2">
-          <!-- Mastery Counter Pill -->
-          <div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100 border border-slate-200/80 text-xs font-semibold text-slate-700" title="체득 완료한 아이디어 수">
-            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i>
-            <span>체득 완료 <strong id="masteredCount" class="text-emerald-600">0</strong> / <span id="totalCount">0</span></span>
+          <div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100 border border-slate-200/80 text-xs font-semibold text-slate-700">
+            <i data-lucide="trophy" class="w-4 h-4 text-indigo-600"></i>
+            <span>테스트 <strong id="quizScore" class="text-indigo-600">0</strong> / <span id="quizMax">0</span>점</span>
           </div>
-
-          <!-- Backup / Settings Dropdown Button -->
-          <button onclick="openDataModal()" class="p-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 transition flex items-center gap-1.5 text-xs font-semibold" title="백업 및 데이터 관리">
-            <i data-lucide="database" class="w-4 h-4"></i>
-            <span class="hidden sm:inline">백업/관리</span>
+          <button onclick="openUnitModal()" class="p-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 flex items-center gap-1.5 text-xs font-bold">
+            <i data-lucide="folder-plus" class="w-4 h-4 text-indigo-600"></i>
+            <span class="hidden sm:inline">단원 추가/관리</span>
           </button>
-
-          <!-- Add New Idea Button -->
-          <button onclick="openFormModal()" class="px-3.5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-bold text-xs sm:text-sm shadow-sm shadow-indigo-200 transition flex items-center gap-1.5">
+          <button onclick="openDataModal()" class="p-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 flex items-center gap-1.5 text-xs font-semibold">
+            <i data-lucide="database" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">백업</span>
+          </button>
+          <button onclick="openFormModal()" class="px-3.5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm flex items-center gap-1.5">
             <i data-lucide="plus" class="w-4 h-4"></i>
             <span>새 아이디어</span>
           </button>
         </div>
       </div>
 
-      <!-- Search + View Mode Switcher Row -->
       <div class="mt-3.5 flex flex-col sm:flex-row gap-2.5">
-        <!-- Search Box -->
         <div class="relative flex-1">
           <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-          <input
-            type="text"
-            id="searchInput"
-            placeholder="상황, 키워드, 공식 검색 (예: 극선, 역함수, 점근선, 밑과 진수, 무게중심...)"
-            class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-slate-100/90 border border-slate-200/80 focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none text-sm transition"
-          />
-          <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
-            <i data-lucide="x-circle" class="w-4 h-4"></i>
-          </button>
+          <input id="searchInput" type="text" placeholder="상황, 키워드, 단원 검색..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-100/90 border border-slate-200/80 focus:bg-white focus:border-indigo-500 outline-none text-sm" />
         </div>
-
-        <!-- View Mode Segmented Control -->
         <div class="flex p-1 rounded-xl bg-slate-100 border border-slate-200/80 shrink-0">
-          <button
-            id="modeUnitBtn"
-            onclick="setViewMode('unit')"
-            class="flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 bg-white text-indigo-700 shadow-sm"
-          >
-            <i data-lucide="layers" class="w-3.5 h-3.5"></i>
-            <span>단원별 상세</span>
-          </button>
-          <button
-            id="modeFlashBtn"
-            onclick="setViewMode('flash')"
-            class="flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900"
-          >
-            <i data-lucide="zap" class="w-3.5 h-3.5"></i>
-            <span>상황→행동 요약</span>
-          </button>
+          <button id="modeUnitBtn" onclick="setViewMode('unit')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-indigo-700 shadow-sm">단원별 상세</button>
+          <button id="modeFlashBtn" onclick="setViewMode('flash')" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600">상황→행동</button>
+          <button id="modeQuizBtn" onclick="setViewMode('quiz')" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600">아이디어 테스트</button>
         </div>
       </div>
 
-      <!-- Unit Filter Chips + Mastered Filter -->
-      <div class="mt-3 flex items-center justify-between gap-2">
-        <div id="unitChips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
-          <!-- Populated dynamically -->
-        </div>
-
-        <button
-          id="unmasteredOnlyBtn"
-          onclick="toggleUnmasteredFilter()"
-          class="shrink-0 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-[11px] font-bold text-slate-600 hover:bg-slate-50 transition flex items-center gap-1"
-          title="아직 복습이 필요한 카드만 보기"
-        >
-          <span class="w-2 h-2 rounded-full bg-amber-400"></span>
-          <span>복습할 것만</span>
-        </button>
-      </div>
+      <div id="unitChips" class="mt-3 flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5"></div>
     </div>
   </header>
 
-  <!-- Main Content Container -->
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6">
-    <!-- Quick Context Banner for Flash Mode -->
-    <div id="flashBanner" class="hidden mb-5 p-4 rounded-2xl bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200/80 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0">
-          <i data-lucide="zap" class="w-5 h-5"></i>
+    <div id="vaultView" class="space-y-6">
+      <div class="flex items-center justify-between text-xs text-slate-500">
+        <div><strong id="currentFilterLabel" class="text-slate-800">전체</strong> · 총 <strong id="visibleCount" class="text-indigo-600">0</strong>개</div>
+        <div class="flex gap-2">
+          <button onclick="expandAll(true)" class="hover:text-indigo-600 font-semibold">모두 펼치기</button>
+          <span>|</span>
+          <button onclick="expandAll(false)" class="hover:text-indigo-600 font-semibold">모두 접기</button>
         </div>
+      </div>
+      <div id="cardsContainer" class="space-y-8"></div>
+    </div>
+
+    <section id="quizView" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 class="text-sm font-extrabold text-amber-950">실전 행동강령 빠른 스캔 모드</h2>
-          <p class="text-xs text-amber-800">문제 조건(상황)을 보고 3초 안에 행동 강령이 떠오르는지 테스트해보세요. 카드를 누르면 상세 증명이 펼쳐집니다.</p>
+          <h2 class="text-base font-extrabold text-slate-900">아이디어 선택형 테스트 (난이도 차등 배점)</h2>
+          <p class="text-xs text-slate-500 mt-0.5">킬러 발상 5점 · 실전 필수 4점 · 실수 주의 3점 · 핵심 개념 2점</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="openQuizBuilderModal()" class="px-3 py-2 rounded-xl bg-indigo-50 text-indigo-700 text-xs font-bold hover:bg-indigo-100">+ 테스트 문제 직접 만들기</button>
+          <button onclick="resetQuizAttempts()" class="px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-50">점수 초기화</button>
         </div>
       </div>
-    </div>
-
-    <!-- Active Filter Status & Count -->
-    <div class="flex items-center justify-between mb-4">
-      <div class="flex items-center gap-2 text-xs text-slate-500">
-        <span id="currentFilterLabel" class="font-bold text-slate-800">전체 단원</span>
-        <span>·</span>
-        <span>총 <strong id="visibleCount" class="text-indigo-600">0</strong>개의 아이디어</span>
+      <div id="quizCard" class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs"></div>
+      <div class="flex items-center justify-between">
+        <button onclick="moveQuiz(-1)" class="px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-xs font-bold">이전 문제</button>
+        <span id="quizProgress" class="text-xs font-bold text-slate-500">0 / 0</span>
+        <button onclick="moveQuiz(1)" class="px-4 py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-bold">다음 문제</button>
       </div>
-      <div class="flex items-center gap-2">
-        <button onclick="expandAllCards(true)" class="text-xs font-semibold text-slate-500 hover:text-indigo-600 transition">모두 펼치기</button>
-        <span class="text-slate-300">|</span>
-        <button onclick="expandAllCards(false)" class="text-xs font-semibold text-slate-500 hover:text-indigo-600 transition">모두 접기</button>
-      </div>
-    </div>
-
-    <!-- Cards Container -->
-    <div id="cardsContainer" class="space-y-8">
-      <!-- Rendered dynamically -->
-    </div>
-
-    <!-- Empty State -->
-    <div id="emptyState" class="hidden py-16 text-center bg-white rounded-3xl border border-slate-200/80 shadow-sm">
-      <div class="w-14 h-14 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
-        <i data-lucide="search-x" class="w-7 h-7"></i>
-      </div>
-      <h3 class="text-base font-bold text-slate-800">일치하는 수학 아이디어가 없습니다</h3>
-      <p class="text-xs text-slate-500 mt-1">검색어를 지우거나 새로운 아이디어를 직접 추가해보세요!</p>
-      <button onclick="resetFilters()" class="mt-4 px-4 py-2 rounded-xl bg-indigo-50 text-indigo-700 font-bold text-xs hover:bg-indigo-100 transition">
-        필터 초기화하기
-      </button>
-    </div>
+    </section>
   </main>
 
-  <!-- Footer -->
-  <footer class="border-t border-slate-200/80 bg-white/70 py-5 mt-10">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-      <p>나만의 수학 아이디어 아카이브 · 모든 변경사항은 현재 기기(브라우저)에 자동 저장됩니다.</p>
-      <p class="font-medium text-slate-400">Tip: 상단 '백업/관리'에서 언제든 JSON 파일로 내보낼 수 있습니다.</p>
-    </div>
-  </footer>
-
-  <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
-    <div class="px-4 py-3 rounded-xl bg-slate-900 text-white text-xs font-semibold shadow-xl flex items-center gap-2.5">
-      <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
-      <span id="toastMessage">저장되었습니다.</span>
+  <!-- 단원 관리 모달 -->
+  <div id="unitModal" class="hidden fixed inset-0 z-40 bg-slate-900/50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold">단원명 직접 추가·삭제</h3>
+        <button onclick="closeUnitModal()" class="p-1.5 rounded-xl hover:bg-slate-100"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="flex gap-2">
+        <input id="newUnitInput" type="text" placeholder="예: 대수 - 지수함수와 로그함수" class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-indigo-500" />
+        <button onclick="addCustomUnit()" class="px-4 py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-bold">추가</button>
+      </div>
+      <div id="unitManageList" class="space-y-2 max-h-60 overflow-y-auto"></div>
     </div>
   </div>
 
-  <!-- Add / Edit Idea Modal -->
-  <div id="formModal" class="hidden fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 modal-backdrop">
-    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 modal-panel">
-      <div class="sticky top-0 bg-white/95 backdrop-blur-xs px-6 py-4 border-b border-slate-100 flex items-center justify-between z-10">
-        <div class="flex items-center gap-2.5">
-          <div class="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
-            <i data-lucide="sparkles" class="w-4 h-4"></i>
-          </div>
-          <h3 id="formModalTitle" class="text-base font-extrabold text-slate-900">새 수학 아이디어 추가</h3>
-        </div>
-        <button onclick="closeFormModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
+  <!-- 아이디어 추가/수정 모달 -->
+  <div id="formModal" class="hidden fixed inset-0 z-40 bg-slate-900/50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl border border-slate-200">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="formModalTitle" class="text-base font-extrabold">새 수학 아이디어 추가</h3>
+        <button onclick="closeFormModal()" class="p-1.5 rounded-xl hover:bg-slate-100"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
-
-      <form id="ideaForm" onsubmit="saveIdeaForm(event)" class="p-6 space-y-4">
+      <form onsubmit="saveIdeaForm(event)" class="space-y-3.5">
         <input type="hidden" id="editId" />
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1.5">단원 선택 *</label>
-            <select id="fieldUnit" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-indigo-500 outline-none text-sm font-medium">
-              <option value="도형의 방정식">도형의 방정식 (원 · 직선 · 좌표)</option>
-              <option value="함수와 합성함수">함수와 합성함수 · 역함수</option>
-              <option value="유리식·유리함수·부등식">유리식 · 유리함수 · 절대부등식</option>
-              <option value="지수와 로그">지수와 로그 (대수)</option>
-              <option value="경우의 수·집합">경우의 수 · 집합</option>
-            </select>
+            <label class="block text-xs font-bold text-slate-700 mb-1">단원</label>
+            <select id="fieldUnit" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm"></select>
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1.5">중요도 / 빈출 태그</label>
-            <select id="fieldTag" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-indigo-500 outline-none text-sm font-medium">
-              <option value="핵심 개념">핵심 개념</option>
-              <option value="실전 필수">실전 필수</option>
-              <option value="킬러 발상">킬러 발상</option>
-              <option value="실수 주의">실수 주의</option>
+            <label class="block text-xs font-bold text-slate-700 mb-1">태그 (배점 기준)</label>
+            <select id="fieldTag" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm">
+              <option value="핵심 개념">핵심 개념 (2점)</option>
+              <option value="실수 주의">실수 주의 (3점)</option>
+              <option value="실전 필수">실전 필수 (4점)</option>
+              <option value="킬러 발상">킬러 발상 (5점)</option>
             </select>
           </div>
         </div>
-
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1.5">아이디어 제목 *</label>
-          <input
-            type="text"
-            id="fieldTitle"
-            required
-            placeholder="예: 원 밖의 점에서 그은 극선의 방정식"
-            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none text-sm"
-          />
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-amber-800 mb-1.5 flex items-center gap-1.5">
-            <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[11px]">상황 (Trigger)</span>
-            <span>어떤 문제가 나왔을 때 이 생각을 꺼낼까? *</span>
-          </label>
-          <textarea
-            id="fieldTrigger"
-            rows="2"
-            required
-            placeholder="예: 원 $x^2+y^2=r^2$ 밖의 점 $P(x_1, y_1)$에서 그은 두 접선의 접점을 잇는 직선을 구할 때"
-            class="w-full px-3.5 py-2.5 rounded-xl border border-amber-200 bg-amber-50/30 focus:bg-white focus:border-amber-500 outline-none text-sm"
-          ></textarea>
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-indigo-800 mb-1.5 flex items-center gap-1.5">
-            <span class="px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-800 text-[11px]">행동 강령 (Action)</span>
-            <span>즉시 취해야 할 핵심 행동 / 공식 *</span>
-          </label>
-          <textarea
-            id="fieldAction"
-            rows="2"
-            required
-            placeholder="예: 두 접점을 직접 구하지 말고 곧바로 $x_1 x + y_1 y = r^2$ 을 세운다."
-            class="w-full px-3.5 py-2.5 rounded-xl border border-indigo-200 bg-indigo-50/30 focus:bg-white focus:border-indigo-500 outline-none text-sm"
-          ></textarea>
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1.5 flex items-center justify-between">
-            <span>핵심 아이디어 & 상세 증명/논리</span>
-            <span class="text-[11px] font-normal text-slate-400">수식은 $...$ 로 감싸면 예쁘게 변환됩니다</span>
-          </label>
-          <textarea
-            id="fieldLogic"
-            rows="4"
-            placeholder="왜 이 방법이 성립하는지, 주의할 케이스나 증명을 자유롭게 적어두세요."
-            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-indigo-500 outline-none text-sm leading-relaxed"
-          ></textarea>
-        </div>
-
-        <div class="pt-2 flex items-center justify-end gap-2.5 border-t border-slate-100">
-          <button type="button" onclick="closeFormModal()" class="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-600 font-bold text-xs hover:bg-slate-50 transition">
-            취소
-          </button>
-          <button type="submit" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-sm transition">
-            아카이브에 저장하기
-          </button>
+        <input id="fieldTitle" required placeholder="아이디어 제목" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+        <textarea id="fieldTrigger" rows="2" required placeholder="상황 (Trigger): 어떤 문제가 나왔을 때?" class="w-full px-3.5 py-2.5 rounded-xl border border-amber-200 bg-amber-50/40 text-sm"></textarea>
+        <textarea id="fieldAction" rows="2" required placeholder="행동 강령 (Action): 즉시 꺼낼 아이디어/공식" class="w-full px-3.5 py-2.5 rounded-xl border border-indigo-200 bg-indigo-50/40 text-sm"></textarea>
+        <textarea id="fieldLogic" rows="3" placeholder="상세 증명·해설 ($...$ 수식 지원)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm"></textarea>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeFormModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-bold">취소</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">저장</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Data Backup & Reset Modal -->
-  <div id="dataModal" class="hidden fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 modal-backdrop">
-    <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-slate-200 p-6 modal-panel">
-      <div class="flex items-center justify-between mb-4">
-        <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
-          <i data-lucide="database" class="w-4 h-4 text-indigo-600"></i>
-          <span>아카이브 백업 및 초기화</span>
-        </h3>
-        <button onclick="closeDataModal()" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-100">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
+  <!-- 테스트 문제 직접 추가 모달 -->
+  <div id="quizBuilderModal" class="hidden fixed inset-0 z-40 bg-slate-900/50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold">커스텀 아이디어 선택 문제 추가</h3>
+        <button onclick="closeQuizBuilderModal()" class="p-1.5 rounded-xl hover:bg-slate-100"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
-
-      <p class="text-xs text-slate-500 leading-relaxed mb-5">
-        새로 추가하거나 수정한 아이디어는 브라우저에 자동 저장됩니다. 아이패드/PC 간 이동이나 안전한 보관을 위해 JSON 파일로 백업할 수 있습니다.
-      </p>
-
-      <div class="space-y-2.5">
-        <button onclick="exportJSON()" class="w-full py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs flex items-center justify-center gap-2 transition">
-          <i data-lucide="download" class="w-4 h-4"></i>
-          <span>내 아이디어 전체 백업 다운로드 (.json)</span>
-        </button>
-
-        <label class="w-full py-3 px-4 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 font-bold text-xs flex items-center justify-center gap-2 transition cursor-pointer">
-          <i data-lucide="upload" class="w-4 h-4 text-indigo-600"></i>
-          <span>백업 파일(.json) 불러오기</span>
-          <input type="file" id="importFileInput" accept=".json" onchange="importJSON(event)" class="hidden" />
-        </label>
-
-        <div class="pt-3 mt-3 border-t border-slate-100">
-          <button onclick="resetToDefaults()" class="w-full py-2.5 px-4 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs flex items-center justify-center gap-2 transition">
-            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
-            <span>기본 내장 데이터로 전체 초기화</span>
-          </button>
-        </div>
+      <select id="qzUnit" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm"></select>
+      <select id="qzPoints" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm">
+        <option value="2">하 · 2점</option>
+        <option value="3" selected>중 · 3점</option>
+        <option value="4">상 · 4점</option>
+        <option value="5">킬러 · 5점</option>
+      </select>
+      <textarea id="qzPrompt" rows="2" placeholder="문제 상황 입력" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm"></textarea>
+      <textarea id="qzChoices" rows="3" placeholder="선택 아이디어 (줄바꿈으로 구분, 2개 이상)" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm"></textarea>
+      <input id="qzAnswer" type="number" min="1" value="1" placeholder="정답 번호 (1부터)" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm" />
+      <input id="qzReason" placeholder="해설 / 선택 근거" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm" />
+      <div class="flex justify-end gap-2">
+        <button onclick="closeQuizBuilderModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-bold">취소</button>
+        <button onclick="addCustomQuiz()" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">추가</button>
       </div>
     </div>
   </div>
 
-  <!-- Custom Confirm Modal (No browser confirm()) -->
-  <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 modal-backdrop">
-    <div class="bg-white rounded-2xl max-w-sm w-full shadow-2xl border border-slate-200 p-5 modal-panel">
-      <h4 id="confirmTitle" class="text-sm font-extrabold text-slate-900">확인</h4>
-      <p id="confirmMessage" class="text-xs text-slate-600 mt-1.5 leading-relaxed"></p>
-      <div class="mt-4 flex justify-end gap-2">
-        <button onclick="closeConfirmModal(false)" class="px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-50">취소</button>
-        <button onclick="closeConfirmModal(true)" class="px-3.5 py-2 rounded-xl bg-rose-600 text-xs font-bold text-white hover:bg-rose-700">확인</button>
+  <!-- 백업 모달 -->
+  <div id="dataModal" class="hidden fixed inset-0 z-40 bg-slate-900/50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold">백업 및 복원</h3>
+        <button onclick="closeDataModal()" class="p-1.5 rounded-xl hover:bg-slate-100"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
+      <button onclick="exportJSON()" class="w-full py-3 rounded-xl bg-slate-900 text-white text-xs font-bold">전체 JSON 다운로드</button>
+      <label class="block w-full py-3 rounded-xl border border-slate-200 text-center text-xs font-bold cursor-pointer hover:bg-slate-50">
+        JSON 불러오기
+        <input type="file" accept=".json" onchange="importJSON(event)" class="hidden" />
+      </label>
     </div>
   </div>
 
   <script>
-    // =========================================================================
-    // 1. PRELOADED DEFAULT IDEAS (From handwritten notes & user's strategy list)
-    // =========================================================================
+    const VAULT_KEY = 'math_idea_vault_v1';
+    const STATE_KEY = 'math_idea_vault_v2_meta';
+    const TAG_POINTS = { '핵심 개념': 2, '실수 주의': 3, '실전 필수': 4, '킬러 발상': 5 };
+
+    const DEFAULT_UNITS = ['공통수학1', '공통수학2', '대수', '미적분', '확률과 통계', '도형의 방정식', '함수와 합성함수', '유리식·유리함수·부등식', '지수와 로그', '경우의 수·집합'];
     const DEFAULT_IDEAS = [
-      // --- 단원 1: 도형의 방정식 ---
-      {
-        id: 'geo-1',
-        unit: '도형의 방정식',
-        tag: '핵심 개념',
-        title: '원 위의 점 $(x_1, y_1)$에서의 접선의 방정식',
-        trigger: '원 $x^2 + y^2 = r^2$ 위의 점 $P(x_1, y_1)$이 주어지고, 이 점에서의 접선의 방정식을 구할 때',
-        action: '망설이지 말고 즉시 공식 $x_1 x + y_1 y = r^2$ 을 적용한다.',
-        logic: `• <strong>핵심 원리:</strong> 중심 $O(0,0)$과 접점 $P(x_1, y_1)$을 잇는 반지름 $\\overline{OP}$의 기울기 $m_1 = \\frac{y_1}{x_1}$와 수직이므로, 접선의 기울기는 $m_2 = -\\frac{x_1}{y_1}$이다.<br/>
-                • <strong>유도 과정:</strong> 접선 $y - y_1 = -\\frac{x_1}{y_1}(x - x_1)$의 양변에 $y_1$을 곱해 정리하면 $x_1 x + y_1 y = x_1^2 + y_1^2$이 된다.<br/>
-                • 점 $P(x_1, y_1)$은 원 위의 점이므로 $x_1^2 + y_1^2 = r^2$을 대입하면 $\\therefore x_1 x + y_1 y = r^2$ (축 위의 점 $(±r, 0), (0, ±r)$에서도 동일하게 성립!)`,
-        diagram: 'tangent',
-        mastered: false
-      },
-      {
-        id: 'geo-2',
-        unit: '도형의 방정식',
-        tag: '킬러 발상',
-        title: '극선의 방정식 (원 밖의 점에서 그은 두 접점을 잇는 직선)',
-        trigger: '원 밖의 점 $P(x_1, y_1)$에서 원 $x^2 + y^2 = r^2$에 그은 두 접선의 접점 $A, B$를 지나는 직선 $\\overleftrightarrow{AB}$의 방정식을 구할 때',
-        action: '두 접점 $A, B$의 좌표를 직접 연립해서 구하려 하지 말고, 곧바로 $x_1 x + y_1 y = r^2$ 을 작성한다!',
-        logic: `• <strong>핵심 아이디어:</strong> <em>"직선의 결정 조건 (서로 다른 두 점을 지나는 직선은 오직 하나뿐)"</em>을 역이용한다.<br/>
-                • 두 접점을 $A(x_2, y_2), B(x_3, y_3)$라 하면 각각의 접선은 $x_2 x + y_2 y = r^2$, $x_3 x + y_3 y = r^2$이다.<br/>
-                • 두 접선 모두 점 $P(x_1, y_1)$을 지나므로 대입하면 $x_2 x_1 + y_2 y_1 = r^2$ 및 $x_3 x_1 + y_3 y_1 = r^2$이 성립한다.<br/>
-                • 이는 직선 $x_1 x + y_1 y = r^2$에 두 점 $A(x_2, y_2), B(x_3, y_3)$을 대입한 식과 정확히 일치하므로, 구하는 직선 $\\overleftrightarrow{AB}$가 바로 $x_1 x + y_1 y = r^2$이다.`,
-        diagram: 'polar',
-        mastered: false
-      },
-      {
-        id: 'geo-3',
-        unit: '도형의 방정식',
-        tag: '실전 필수',
-        title: '지름의 양 끝점이 주어진 원의 방정식',
-        trigger: '원의 지름의 양 끝점 $A(x_1, y_1)$, $B(x_2, y_2)$가 주어졌을 때 원의 방정식을 세워야 할 때',
-        action: '중심(중점)과 반지름(거리)을 따로 구하지 않고 바로 $(x - x_1)(x - x_2) + (y - y_1)(y - y_2) = 0$ 을 세운다.',
-        logic: `• <strong>핵심 아이디어:</strong> 반원에 대한 원주각의 크기는 항상 $90^\\circ$이다.<br/>
-                • 원 위의 임의의 점 $P(x, y)$ ($A, B$ 제외)에 대하여 $\\overleftrightarrow{AP} \\perp \\overleftrightarrow{BP}$이므로 기울기의 곱이 $-1$이다.<br/>
-                • $\\frac{y - y_1}{x - x_1} \\times \\frac{y - y_2}{x - x_2} = -1 \\implies (x - x_1)(x - x_2) + (y - y_1)(y - y_2) = 0$<br/>
-                • 처음에 제외했던 양 끝점 $A, B$의 좌표를 대입해도 등식이 성립하므로 원 전체를 나타낸다.`,
-        diagram: 'diameter',
-        mastered: false
-      },
-      {
-        id: 'geo-4',
-        unit: '도형의 방정식',
-        tag: '실전 필수',
-        title: '세 꼭짓점까지의 거리 제곱의 합이 최소인 점 (무게중심)',
-        trigger: '평면 위의 세 점 $A(x_1, y_1), B(x_2, y_2), C(x_3, y_3)$에 대하여 $\\overline{PA}^2 + \\overline{PB}^2 + \\overline{PC}^2$의 최솟값과 그때의 점 $P$를 물을 때',
-        action: '계산할 필요 없이 점 $P$는 무조건 $\\triangle ABC$의 무게중심 $G\\left(\\frac{x_1+x_2+x_3}{3}, \\frac{y_1+y_2+y_3}{3}\\right)$이다.',
-        logic: `• <strong>핵심 아이디어:</strong> 이차식의 최솟값 = 완전제곱식의 꼭짓점.<br/>
-                • $\\overline{PA}^2 + \\overline{PB}^2 + \\overline{PC}^2 = \\{(x-x_1)^2+(x-x_2)^2+(x-x_3)^2\\} + \\{(y-y_1)^2+(y-y_2)^2+(y-y_3)^2\\}$<br/>
-                • $= 3\\left(x - \\frac{x_1+x_2+x_3}{3}\\right)^2 + 3\\left(y - \\frac{y_1+y_2+y_3}{3}\\right)^2 + C$ 꼴로 정리되므로, 각 완전제곱식이 $0$이 되는 무게중심에서 최소가 된다.`,
-        diagram: 'centroid',
-        mastered: false
-      },
-      {
-        id: 'geo-5',
-        unit: '도형의 방정식',
-        tag: '핵심 개념',
-        title: '방멱의 정리 ($\\overline{PA} \\cdot \\overline{PB} = \\overline{PC} \\cdot \\overline{PD}$)',
-        trigger: '원 내부(또는 외부)의 한 점 $P$를 지나는 두 현 또는 할선이 원과 만나는 점들이 주어지고 선분 길이의 곱 관계를 활용할 때',
-        action: '두 직선이 원과 만나는 점에 대해 $\\overline{PA} \\cdot \\overline{PB} = \\overline{PC} \\cdot \\overline{PD}$ 를 적용한다.',
-        logic: `• <strong>핵심 아이디어:</strong> 같은 호($\\overparen{DB}$)에 대한 원주각의 크기는 같다.<br/>
-                • 원 내부의 점 $P$에 대해 $\\angle DAB = \\angle DCB$ (원주각)이고, $\\angle APD = \\angle CPB$ (맞꼭지각)이므로 $\\triangle PAD \\sim \\triangle PCB$ (AA 닮음).<br/>
-                • 따라서 대응변의 비 $\\overline{PA} : \\overline{PC} = \\overline{PD} : \\overline{PB} \\implies \\overline{PA} \\cdot \\overline{PB} = \\overline{PC} \\cdot \\overline{PD}$가 성립한다.`,
-        diagram: 'power',
-        mastered: false
-      },
-
-      // --- 단원 2: 함수와 합성함수 ---
-      {
-        id: 'func-1',
-        unit: '함수와 합성함수',
-        tag: '킬러 발상',
-        title: '본함수와 역함수가 같은 함수 ($f = f^{-1} \\iff f(f(x)) = x$)',
-        trigger: '문제에서 $f = f^{-1}$ 또는 $f(f(x)) = x$ 조건이 주어지고 함수의 식이나 그래프 개형을 추론해야 할 때',
-        action: '그래프 전체가 직선 $y = x$에 대하여 대칭임을 이용하고, 대표적인 4가지 기본 모델을 떠올린다.',
-        logic: `• <strong>함숫값의 구조:</strong> 그대로 대응되거나($f(a)=a$), 서로 교대로 대응되는 쌍($f(a)=b, f(b)=a$)만 존재한다.<br/>
-                • <strong>대표 4가지 모델:</strong><br/>
-                  ① <strong>항등함수:</strong> $f(x) = x$<br/>
-                  ② <strong>기울기가 $-1$인 일차함수:</strong> $f(x) = -x + k$ ($y=x$에 수직이므로 항상 대칭)<br/>
-                  ③ <strong>점근선의 교점이 $y = x$ 위에 있는 유리함수:</strong> $f(x) = \\frac{k}{x-p} + p$ ($p=q$)<br/>
-                  ④ <strong>구간별로 정의된 $y = x$ 대칭 함수:</strong> 예) $f(x) = \\begin{cases} -2x & (x \\ge 0) \\\\ -\\frac{1}{2}x & (x < 0) \\end{cases}$`,
-        diagram: 'selfInverse',
-        mastered: false
-      },
-      {
-        id: 'func-2',
-        unit: '함수와 합성함수',
-        tag: '실수 주의',
-        title: '본함수와 역함수의 교점 위치 판별 ($f(x) = f^{-1}(x)$)',
-        trigger: '방정식 $f(x) = f^{-1}(x)$의 실근(두 그래프의 교점)을 구할 때 — "$y=x$ 위가 아닌 교점이 있을까?"를 따져야 할 때',
-        action: '무작정 $f(x) = x$만 풀지 말고, 먼저 함수 $f$의 <strong>증가 / 감소 여부</strong>부터 확인한다!',
-        logic: `• $f(x) = f^{-1}(x) \\iff f(f(x)) = x$이므로 $y=x$ 대칭인 교점 쌍이 생길 수 있는지 따져야 한다.<br/>
-                • <strong>① 증가함수일 때:</strong> 만약 $f(a) < a$이면 증가성에 의해 $f(f(a)) < f(a) < a$이므로 $f(f(a)) \\neq a$ ($f(a) > a$도 마찬가지). 따라서 교점은 <strong>오직 $y = x$ 위</strong>에만 존재한다 ($f(x)=x$만 풀면 됨).<br/>
-                • <strong>② 감소함수일 때:</strong> $y = x$ 위의 점($f(a)=a$)뿐만 아니라, <strong>$y = x$에 대칭인 교점 쌍</strong> ($f(a)=b, f(b)=a$, 단 $a \\neq b$)이 존재할 수 있으므로 반드시 확인해야 한다!`,
-        diagram: null,
-        mastered: false
-      },
-      {
-        id: 'func-3',
-        unit: '함수와 합성함수',
-        tag: '실전 필수',
-        title: '합성함수 방정식 $f(f(x)) = f(x)$의 해법 및 특수함수',
-        trigger: '$f(f(x)) = f(x)$ 꼴의 합성함수 방정식이 주어졌을 때',
-        action: '속함수 $f(x) = t$로 치환하여 먼저 $f(t) = t$의 해를 구한 뒤, 각 해 $t = \\alpha$에 대해 다시 $f(x) = \\alpha$를 푼다.',
-        logic: `• 치환하면 $f(y) = y$의 해 $y$가 곧 $f(x)$의 치역 원소가 되면 방정식이 성립한다.<br/>
-                • <strong>항상(또는 특정 구간에서) 성립하는 대표 4가지 함수:</strong><br/>
-                  ① 항등함수 $f(x) = x$<br/>
-                  ② 상수함수 $f(x) = c$ ($f(c) = c$)<br/>
-                  ③ 절댓값함수 $f(x) = |x|$ (치역 $y \\ge 0$에서 항상 $f(y)=y$)<br/>
-                  ④ 가우스함수 $f(x) = [x]$ (치역인 정수 $n$에서 항상 $f(n)=n$)`,
-        diagram: null,
-        mastered: false
-      },
-      {
-        id: 'func-4',
-        unit: '함수와 합성함수',
-        tag: '핵심 개념',
-        title: '직선 그래프 함수와 곡선 그래프 함수의 합성',
-        trigger: '일차함수(직선)와 다항·유리·무리함수(곡선)가 합성된 $f(ax+b)$ 또는 $af(x)+b$ 꼴의 그래프 개형을 해석할 때',
-        action: '직선은 곡선의 본질적 개형을 바꾸지 않고 <strong>평행이동·대칭이동·확대/축소</strong>만 시키는 역할임을 인지하고 기준점만 이동시킨다.',
-        logic: `• 직선 그래프 함수에 곡선 그래프 함수를 합성하면 결과는 여전히 <strong>곡선 그래프</strong>가 나온다.<br/>
-                • 속함수에 일차식 $ax+b$가 들어가면 $x$축 방향 대칭·평행이동, 겉함수에 일차식이 적용되면 $y$축 방향 대칭·평행이동 역할을 하므로 꼭짓점·점근선 등 핵심 기준점만 추적하면 빠르게 개형을 그릴 수 있다.`,
-        diagram: null,
-        mastered: false
-      },
-      {
-        id: 'func-5',
-        unit: '함수와 합성함수',
-        tag: '실전 필수',
-        title: '제한된 범위의 함수만 주어졌을 때 범위 밖의 함수 구하기',
-        trigger: '특정 구간(예: $0 \\le x \\le 2$)에서만 $f(x)$가 정의되고, 주기성·대칭성 등 규칙성이 주어졌을 때 범위 밖의 함숫값이나 식을 구할 때',
-        action: '주어진 규칙성(평행이동·대칭이동 식 변형)을 반복 적용하여 구하고자 하는 $x$를 <strong>정의된 범위 안으로 끌어들인다.</strong>',
-        logic: `• 예: $f(x+2) = f(x)$이면 $x$에서 $2$의 배수를 빼거나 더해 주어진 구간 $[0, 2]$ 안의 값으로 변환한다.<br/>
-                • 예: $f(2-x) = -f(x)$ 같은 점대칭·선대칭 조건이 주어지면 $x$ 대신 $2-x$ 등을 대입하여 식 자체를 평행·대칭이동시킨 후 주어진 범위의 식에 대입한다.`,
-        diagram: null,
-        mastered: false
-      },
-      {
-        id: 'func-6',
-        unit: '함수와 합성함수',
-        tag: '킬러 발상',
-        title: '그래프 개형 추론 시 "고정된 값"과 "변하는 값" 구분',
-        trigger: '미지수 $k, t, a$ 등이 포함된 함수의 그래프를 그리거나 다른 그래프와의 교점 개수를 따질 때',
-        action: '식에서 <strong>고정된 요소(정점, 고정 점근선, 고정 기울기)</strong>와 <strong>변하는 요소</strong>를 가장 먼저 명확히 분리한다.',
-        logic: `• <strong>이유:</strong> 변하는 값이 바로 문제에서 나누어야 할 <strong>케이스 분류의 기준</strong>이 되기 때문이다.<br/>
-                • 예: $y = m(x - 2) + 3$을 보면 기울기 $m$이 변하더라도 정점 $(2, 3)$은 고정되어 있다. 고정된 점을 먼저 찍고 변하는 요소를 움직여 보면서 접할 때나 경계점을 지날 때를 기준으로 케이스를 나눈다.`,
-        diagram: null,
-        mastered: false
-      },
-
-      // --- 단원 3: 유리식 · 유리함수 · 부등식 ---
-      {
-        id: 'rat-1',
-        unit: '유리식·유리함수·부등식',
-        tag: '실전 필수',
-        title: '유리함수 위의 점과 거리 합 최솟값 (평행이동 좌표계)',
-        trigger: '유리함수 $y = \\frac{k}{x-p} + q$ 위의 움직이는 점 $P$에 대하여 점근선까지의 거리 합이나 선분 길이의 최솟값을 물을 때',
-        action: '<strong>점근선의 교점 $(p, q)$를 새로운 원점 $(0, 0)$으로 두는 평행이동 좌표계</strong>로 바꾸어 산술·기하 평균을 유도한다!',
-        logic: `• $X = x - p$, $Y = y - q$로 치환하면 곡선 식이 가장 단순한 반비례 식 $Y = \\frac{k}{X}$ (즉, $XY = k$)로 바뀐다.<br/>
-                • 점근선까지의 거리 합 등은 $a|X| + b|Y|$ 꼴이 되므로, $XY = k$ (일정한 곱) 조건과 결합하여 <strong>산술·기하 평균 부등식</strong> $a|X| + b|Y| \\ge 2\\sqrt{ab|XY|}$을 즉시 적용할 수 있다.`,
-        diagram: 'rationalShift',
-        mastered: false
-      },
-      {
-        id: 'rat-2',
-        unit: '유리식·유리함수·부등식',
-        tag: '핵심 개념',
-        title: '유리식에서 분모·분자에 분수를 만들어 비(Ratio) 활용하기',
-        trigger: '복잡한 분수식(유리식)이 주어지고 특정 문자들 사이의 비($x : y = a : b$ 등)를 알고 있을 때',
-        action: '무작정 통분하지 말고, <strong>분모와 분자 각각을 적절한 문자로 나누어 그 안에서도 분수($\\frac{y}{x}$ 등)를 만들어</strong> 알고 있는 비를 대입한다.',
-        logic: `• 예: $\\frac{x}{y} = 3$을 알 때 $\\frac{2x + 3y}{x - y}$의 값을 구하려면 분모·분자를 각각 $y$로 나누어 $\\frac{2(\\frac{x}{y}) + 3}{(\\frac{x}{y}) - 1} = \\frac{6+3}{3-1} = \\frac{9}{2}$로 즉시 계산한다.<br/>
-                • 차수가 같은 동차식 형태의 유리식일수록 이 방법이 압도적으로 빠르다.`,
-        diagram: null,
-        mastered: false
-      },
-      {
-        id: 'rat-3',
-        unit: '유리식·유리함수·부등식',
-        tag: '핵심 개념',
-        title: '$0$ 이상의 항들의 합이 $0$일 때의 조건 해석',
-        trigger: '실수 조건에서 $A^2 + B^2 = 0$, $|A| + |B| = 0$, $\\sqrt{A} + \\sqrt{B} = 0$ 등 $0$ 이상인 항들의 합이 $0$이라는 식이 나왔을 때',
-        action: '<strong>각 항이 모두 $0$이다 ($A = 0$ 그리고 $B = 0$)</strong>로 연립방정식을 세운다.',
-        logic: `• 실수 범위에서 제곱, 절댓값, 제곱근은 항상 $0$ 이상이므로 어느 하나라도 양수가 되면 합이 $0$이 될 수 없다.<br/>
-                • 식이 복잡하게 얽혀 있을 때는 완전제곱식의 합 $( \\quad )^2 + ( \\quad )^2 = 0$ 꼴로 변형할 수 있는지 의심해 본다.`,
-        diagram: null,
-        mastered: false
-      },
-      {
-        id: 'rat-4',
-        unit: '유리식·유리함수·부등식',
-        tag: '실수 주의',
-        title: '역수 관계가 주어졌을 때 대소 비교 기준',
-        trigger: '문제에 $a$와 $\\frac{1}{a}$ (또는 $x$와 $x^{-1}$) 꼴의 역수 관계가 등장하고 대소 관계를 비교해야 할 때',
-        action: '무조건 <strong>$1$ (음수인 경우 $-1$)을 기준</strong>으로 구간을 나누어 대소 관계를 생각한다.',
-        logic: `• 양수일 때:<br/>
-                  - $0 < a < 1$ 이면 $a < 1 < \\frac{1}{a}$ (역수가 더 큼)<br/>
-                  - $a = 1$ 이면 $a = \\frac{1}{a} = 1$<br/>
-                  - $a > 1$ 이면 $\\frac{1}{a} < 1 < a$ (원래 수가 더 큼)<br/>
-                • 부등식이나 지수·로그의 밑을 비교할 때도 $1$을 경계로 부호가 뒤집히므로 가장 먼저 $1$과의 크기를 비교한다.`,
-        diagram: null,
-        mastered: false
-      },
-
-      // --- 단원 4: 대수 (지수 · 로그) ---
-      {
-        id: 'alg-1',
-        unit: '지수와 로그',
-        tag: '실전 필수',
-        title: '지수에 로그가 있는 식·방정식·부등식 처리',
-        trigger: '$x^{\\log_a x}$ 처럼 지수 자리에 로그가 올라가 있는 식, 방정식, 부등식을 풀 때',
-        action: '① 가장 먼저 <strong>밑 조건($>0, \\neq 1$)과 진수 조건($>0$)</strong>을 체크하고, ② <strong>양변에 밑이 같은 로그</strong>를 취해 지수를 앞으로 내린다.',
-        logic: `• 지수에 있는 로그의 밑과 동일한 밑을 가진 로그를 양변에 취하면 $(\\log_a x)^2$ 꼴로 변형되어 치환 후 이차방정식/이차부등식으로 풀 수 있다.<br/>
-                • 이때 밑이 $0$과 $1$ 사이인지, $1$보다 큰지에 따라 부등호 방향이 바뀌는지 반드시 함께 확인한다.`,
-        diagram: null,
-        mastered: false
-      },
-      {
-        id: 'alg-2',
-        unit: '지수와 로그',
-        tag: '실수 주의',
-        title: '거듭제곱·로그 치환 후 이차함수의 최대·최소 구하기',
-        trigger: '$a^x = t$ 또는 $\\log_a x = t$로 치환하여 $t$에 대한 이차함수를 만들고 최대·최소를 구할 때',
-        action: '원래 변수의 <strong>밑과 진수 조건(및 정의역 범위)으로부터 치환된 문자 $t$의 범위를 반드시 먼저 구한 뒤</strong>, 그 제한된 범위만 그래프에 표시한다.',
-        logic: `• $a^x = t$로 치환하면 별다른 범위가 없어도 기본적으로 $t > 0$이라는 숨은 범위가 생긴다.<br/>
-                • 이차함수의 꼭짓점이 $t$의 제한된 범위 안에 들어가는지, 범위 밖에 있는지 그래프 위에 구간을 색칠해 확인해야 실수하지 않는다.`,
-        diagram: null,
-        mastered: false
-      },
-      {
-        id: 'alg-3',
-        unit: '지수와 로그',
-        tag: '실수 주의',
-        title: '밑이 $0$과 $1$ 사이인 로그(마이너스 로그) 취할 때 부등호 방향',
-        trigger: '부등식 양변에 밑이 $0 < a < 1$인 로그($\\log_a$)를 취하거나, $-\\log_a$ 꼴을 정리할 때',
-        action: '감소함수이므로 <strong>부등호 방향이 반대로 바뀐다</strong>는 점을 최우선으로 체크한다.',
-        logic: `• $\\log_{\\frac{1}{2}} A > \\log_{\\frac{1}{2}} B \\iff 0 < A < B$<br/>
-                • 부등호 방향을 바꿀 때 진수 조건($A > 0, B > 0$)까지 부등식 한쪽에 함께 적어두면 범위 누락을 막을 수 있다.`,
-        diagram: null,
-        mastered: false
-      },
-      {
-        id: 'alg-4',
-        unit: '지수와 로그',
-        tag: '실수 주의',
-        title: '지수방정식에서 밑·지수 미지수 특수 케이스 누락 방지',
-        trigger: '$f(x)^{g(x)} = f(x)^{h(x)}$ 또는 $a^{g(x)} = b^{g(x)}$ 처럼 밑이나 지수에 미지수가 포함된 지수방정식을 풀 때',
-        action: '<strong>지수가 같을 때는 지수 $= 0$인 경우</strong>, <strong>밑이 같을 때는 밑 $= 1$인 경우</strong>를 반드시 추가로 확인한다!',
-        logic: `• <strong>지수가 같을 때 ($A^{g(x)} = B^{g(x)}$):</strong> $A = B$인 경우뿐만 아니라, $g(x) = 0$이면 $A^0 = B^0 = 1$로 항상 성립한다.<br/>
-                • <strong>밑이 같을 때 ($f(x)^A = f(x)^B$):</strong> $A = B$인 경우뿐만 아니라, 밑 $f(x) = 1$이면 $1^A = 1^B = 1$로 항상 성립한다. (단, 문제의 밑 조건 $f(x) > 0$ 확인 필수)`,
-        diagram: null,
-        mastered: false
-      },
-
-      // --- 단원 5: 경우의 수 · 집합 ---
-      {
-        id: 'cnt-1',
-        unit: '경우의 수·집합',
-        tag: '킬러 발상',
-        title: '여러 경우를 더하고 중복을 뺄 때 조건 통일 (포함·배제)',
-        trigger: '여사건을 이용하거나 여러 케이스를 나누어 더한 뒤 중복되는 경우의 수를 빼야 할 때',
-        action: '<strong>모든 경우에서 조건(기준)을 동일하게 맞춘다. 애초에 세어진 적 없는 경우는 절대 빼면 안 된다!</strong>',
-        logic: `• 합집합의 원소 개수를 구할 때 $n(A) + n(B) - n(A \\cap B)$에서 빼는 집합은 반드시 $A$에서도 세어지고 $B$에서도 세어진 <strong>정확한 교집합</strong>이어야 한다.<br/>
-                • 각 케이스를 셀 때 사용한 제약 조건이 서로 다르면 중복 카운팅된 범위도 달라지므로, 빼기 전에 "이 경우가 앞선 두 번의 덧셈에서 실제로 2번 모두 카운트되었는가?"를 반드시 검산한다.`,
-        diagram: null,
-        mastered: false
-      }
+      { id: 'geo-2', unit: '도형의 방정식', tag: '킬러 발상', title: '극선의 방정식', trigger: '원 밖의 점 $P(x_1,y_1)$에서 그은 두 접선의 접점을 잇는 직선', action: '바로 $x_1 x + y_1 y = r^2$ 작성', logic: '두 접점의 접선 식이 모두 $P$를 지난다는 성질을 이용.', mastered: false },
+      { id: 'func-1', unit: '함수와 합성함수', tag: '킬러 발상', title: '역함수가 같은 함수 ($f = f^{-1}$)', trigger: '$f(f(x)) = x$ 조건이 주어졌을 때', action: '$y = x$ 대칭 모델 떠올리기', logic: '항등함수, $-x+k$, 점근선 교점이 $y=x$ 위인 유리함수 등.', mastered: false },
+      { id: 'alg-1', unit: '지수와 로그', tag: '실전 필수', title: '지수에 로그가 있는 식', trigger: '$x^{\\log_a x}$ 꼴 방정식·부등식', action: '밑·진수 조건 확인 후 양변에 같은 밑의 로그 취하기', logic: '치환 후 이차식/부등호 방향 체크.', mastered: false }
     ];
 
-    // =========================================================================
-    // 2. SVG ILLUSTRATIONS FOR KEY GEOMETRY & FUNCTION CONCEPTS
-    // =========================================================================
-    function getDiagramSVG(type) {
-      switch (type) {
-        case 'tangent':
-          return `
-            <svg viewBox="0 0 220 150" class="w-full max-w-[230px] h-auto mx-auto bg-white rounded-xl border border-slate-200/80 p-2">
-              <line x1="20" y1="80" x2="200" y2="80" stroke="#cbd5e1" stroke-width="1.2"/>
-              <line x1="110" y1="15" x2="110" y2="140" stroke="#cbd5e1" stroke-width="1.2"/>
-              <circle cx="110" cy="80" r="42" fill="#eef2ff" fill-opacity="0.45" stroke="#4f46e5" stroke-width="1.8"/>
-              <line x1="110" y1="80" x2="139.7" y2="50.3" stroke="#64748b" stroke-width="1.4" stroke-dasharray="3,2"/>
-              <line x1="75" y1="-14.4" x2="195" y2="105.6" stroke="#e11d48" stroke-width="2"/>
-              <rect x="133.5" y="50.3" width="6.2" height="6.2" transform="rotate(-45 139.7 50.3)" fill="none" stroke="#475569" stroke-width="1.2"/>
-              <circle cx="139.7" cy="50.3" r="3.5" fill="#e11d48"/>
-              <text x="146" y="47" font-size="10" font-weight="700" fill="#1e293b">P(x₁, y₁)</text>
-              <text x="98" y="92" font-size="9" fill="#64748b">O</text>
-              <text x="155" y="128" font-size="9.5" font-weight="700" fill="#e11d48">x₁x + y₁y = r²</text>
-            </svg>`;
-        case 'polar':
-          return `
-            <svg viewBox="0 0 220 150" class="w-full max-w-[230px] h-auto mx-auto bg-white rounded-xl border border-slate-200/80 p-2">
-              <circle cx="85" cy="80" r="40" fill="#f8fafc" stroke="#334155" stroke-width="1.8"/>
-              <line x1="185" y1="45" x2="65" y2="41" stroke="#94a3b8" stroke-width="1.2"/>
-              <line x1="185" y1="45" x2="92" y2="128" stroke="#94a3b8" stroke-width="1.2"/>
-              <line x1="65" y1="15" x2="112" y2="140" stroke="#4f46e5" stroke-width="2.2"/>
-              <circle cx="185" cy="45" r="3.5" fill="#0f172a"/>
-              <circle cx="74" cy="41.5" r="3.2" fill="#4f46e5"/>
-              <circle cx="103" cy="116" r="3.2" fill="#4f46e5"/>
-              <text x="160" y="36" font-size="10" font-weight="700" fill="#0f172a">P(x₁, y₁)</text>
-              <text x="58" y="36" font-size="9.5" font-weight="700" fill="#4f46e5">A</text>
-              <text x="110" y="122" font-size="9.5" font-weight="700" fill="#4f46e5">B</text>
-              <text x="18" y="135" font-size="9.5" font-weight="700" fill="#4f46e5">극선: x₁x + y₁y = r²</text>
-            </svg>`;
-        case 'diameter':
-          return `
-            <svg viewBox="0 0 220 150" class="w-full max-w-[230px] h-auto mx-auto bg-white rounded-xl border border-slate-200/80 p-2">
-              <circle cx="110" cy="78" r="46" fill="#f0fdf4" fill-opacity="0.5" stroke="#0d9488" stroke-width="1.8"/>
-              <line x1="69" y1="58" x2="151" y2="98" stroke="#334155" stroke-width="1.8"/>
-              <line x1="69" y1="58" x2="122" y2="34" stroke="#4f46e5" stroke-width="1.5"/>
-              <line x1="151" y1="98" x2="122" y2="34" stroke="#4f46e5" stroke-width="1.5"/>
-              <path d="M 116 37 L 119 43 L 125 40" fill="none" stroke="#e11d48" stroke-width="1.4"/>
-              <circle cx="69" cy="58" r="3" fill="#0f172a"/>
-              <circle cx="151" cy="98" r="3" fill="#0f172a"/>
-              <circle cx="122" cy="34" r="3.2" fill="#e11d48"/>
-              <text x="26" y="55" font-size="9" font-weight="700" fill="#0f172a">A(x₁,y₁)</text>
-              <text x="155" y="106" font-size="9" font-weight="700" fill="#0f172a">B(x₂,y₂)</text>
-              <text x="126" y="30" font-size="9.5" font-weight="700" fill="#e11d48">P(x,y) 90°</text>
-              <text x="98" y="88" font-size="8.5" fill="#475569">지름</text>
-            </svg>`;
-        case 'centroid':
-          return `
-            <svg viewBox="0 0 220 150" class="w-full max-w-[230px] h-auto mx-auto bg-white rounded-xl border border-slate-200/80 p-2">
-              <polygon points="110,22 45,122 175,116" fill="#eef2ff" fill-opacity="0.5" stroke="#4f46e5" stroke-width="1.8"/>
-              <line x1="110" y1="22" x2="110" y2="87" stroke="#e11d48" stroke-width="1.4" stroke-dasharray="3,2"/>
-              <line x1="45" y1="122" x2="110" y2="87" stroke="#e11d48" stroke-width="1.4" stroke-dasharray="3,2"/>
-              <line x1="175" y1="116" x2="110" y2="87" stroke="#e11d48" stroke-width="1.4" stroke-dasharray="3,2"/>
-              <circle cx="110" cy="87" r="3.8" fill="#e11d48"/>
-              <text x="115" y="23" font-size="9" font-weight="700" fill="#1e293b">A(x₁,y₁)</text>
-              <text x="18" y="135" font-size="9" font-weight="700" fill="#1e293b">B(x₂,y₂)</text>
-              <text x="156" y="132" font-size="9" font-weight="700" fill="#1e293b">C(x₃,y₃)</text>
-              <text x="92" y="102" font-size="9.5" font-weight="700" fill="#e11d48">무게중심 G</text>
-            </svg>`;
-        case 'power':
-          return `
-            <svg viewBox="0 0 220 150" class="w-full max-w-[230px] h-auto mx-auto bg-white rounded-xl border border-slate-200/80 p-2">
-              <circle cx="110" cy="75" r="48" fill="#f8fafc" stroke="#334155" stroke-width="1.8"/>
-              <line x1="78" y1="39" x2="142" y2="111" stroke="#4f46e5" stroke-width="1.8"/>
-              <line x1="65" y1="90" x2="155" y2="60" stroke="#0d9488" stroke-width="1.8"/>
-              <line x1="78" y1="39" x2="65" y2="90" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2,2"/>
-              <line x1="142" y1="111" x2="155" y2="60" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2,2"/>
-              <circle cx="110" cy="75" r="3.2" fill="#e11d48"/>
-              <text x="68" y="34" font-size="9.5" font-weight="700" fill="#1e293b">A</text>
-              <text x="145" y="119" font-size="9.5" font-weight="700" fill="#1e293b">B</text>
-              <text x="158" y="61" font-size="9.5" font-weight="700" fill="#1e293b">C</text>
-              <text x="53" y="94" font-size="9.5" font-weight="700" fill="#1e293b">D</text>
-              <text x="107" y="67" font-size="9.5" font-weight="700" fill="#e11d48">P</text>
-              <text x="62" y="140" font-size="9" font-weight="700" fill="#4f46e5">PA · PB = PC · PD</text>
-            </svg>`;
-        case 'selfInverse':
-          return `
-            <svg viewBox="0 0 240 140" class="w-full max-w-[250px] h-auto mx-auto bg-white rounded-xl border border-slate-200/80 p-2">
-              <!-- Axes -->
-              <line x1="25" y1="75" x2="215" y2="75" stroke="#cbd5e1" stroke-width="1.2"/>
-              <line x1="120" y1="15" x2="120" y2="130" stroke="#cbd5e1" stroke-width="1.2"/>
-              <!-- y = x line -->
-              <line x1="55" y1="130" x2="185" y2="15" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4,3"/>
-              <text x="187" y="22" font-size="9.5" font-weight="700" fill="#64748b">y = x</text>
-              <!-- Piecewise y=x symmetric graph: -2x (x>=0), -0.5x (x<0) -->
-              <polyline points="40,42 120,75 152,130" fill="none" stroke="#4f46e5" stroke-width="2.2"/>
-              <!-- Perpendicular -x+k example -->
-              <line x1="70" y1="22" x2="170" y2="110" stroke="#0d9488" stroke-width="1.4" stroke-dasharray="2,2"/>
-              <text x="15" y="34" font-size="9" font-weight="700" fill="#4f46e5">y=x 대칭 함수</text>
-              <text x="15" y="124" font-size="8.5" fill="#0d9488">기울기 -1 직선도 y=x 대칭</text>
-            </svg>`;
-        case 'rationalShift':
-          return `
-            <svg viewBox="0 0 240 145" class="w-full max-w-[250px] h-auto mx-auto bg-white rounded-xl border border-slate-200/80 p-2">
-              <!-- Original Axes -->
-              <line x1="20" y1="115" x2="215" y2="115" stroke="#cbd5e1" stroke-width="1.2"/>
-              <line x1="55" y1="15" x2="55" y2="132" stroke="#cbd5e1" stroke-width="1.2"/>
-              <!-- New Asymptote Axes -->
-              <line x1="20" y1="68" x2="215" y2="68" stroke="#e11d48" stroke-width="1.4" stroke-dasharray="4,2"/>
-              <line x1="115" y1="15" x2="115" y2="132" stroke="#e11d48" stroke-width="1.4" stroke-dasharray="4,2"/>
-              <!-- Hyperbola -->
-              <path d="M 124 22 Q 130 58 195 62" fill="none" stroke="#4f46e5" stroke-width="2.2"/>
-              <path d="M 106 125 Q 100 78 35 74" fill="none" stroke="#4f46e5" stroke-width="2.2"/>
-              <circle cx="115" cy="68" r="3.5" fill="#e11d48"/>
-              <text x="120" y="80" font-size="9.5" font-weight="700" fill="#e11d48">새 원점 (p,q)</text>
-              <text x="148" y="34" font-size="9.5" font-weight="700" fill="#4f46e5">XY = k (산술·기하)</text>
-            </svg>`;
-        default:
-          return '';
-      }
-    }
-
-    // =========================================================================
-    // 3. STATE MANAGEMENT & LOCALSTORAGE
-    // =========================================================================
-    const STORAGE_KEY = 'math_idea_vault_v1';
     let ideas = [];
+    let units = [...DEFAULT_UNITS];
+    let customQuizzes = [];
+    let quizAttempts = {};
     let selectedUnit = '전체';
     let searchQuery = '';
-    let viewMode = 'unit'; // 'unit' | 'flash'
-    let unmasteredOnly = false;
+    let viewMode = 'unit';
     let expandedSet = new Set();
-    let confirmResolver = null;
+    let quizIndex = 0;
 
-    const UNITS = [
-      '전체',
-      '도형의 방정식',
-      '함수와 합성함수',
-      '유리식·유리함수·부등식',
-      '지수와 로그',
-      '경우의 수·집합'
-    ];
-
-    function loadIdeas() {
+    function loadAll() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed) && parsed.length > 0) {
-            ideas = parsed;
-            return;
-          }
-        }
-      } catch (e) {
-        console.error('Failed to load from localStorage:', e);
-      }
-      ideas = JSON.parse(JSON.stringify(DEFAULT_IDEAS));
-      saveIdeas();
+        const rawIdeas = localStorage.getItem(VAULT_KEY);
+        ideas = rawIdeas ? JSON.parse(rawIdeas) : structuredClone(DEFAULT_IDEAS);
+      } catch { ideas = structuredClone(DEFAULT_IDEAS); }
+
+      try {
+        const meta = JSON.parse(localStorage.getItem(STATE_KEY) || '{}');
+        if (Array.isArray(meta.units) && meta.units.length) units = meta.units;
+        if (Array.isArray(meta.customQuizzes)) customQuizzes = meta.customQuizzes;
+        if (meta.quizAttempts && typeof meta.quizAttempts === 'object') quizAttempts = meta.quizAttempts;
+      } catch {}
     }
 
-    function saveIdeas() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(ideas));
-      } catch (e) {
-        console.error('Failed to save to localStorage:', e);
-      }
+    function saveAll() {
+      localStorage.setItem(VAULT_KEY, JSON.stringify(ideas));
+      localStorage.setItem(STATE_KEY, JSON.stringify({ units, customQuizzes, quizAttempts }));
     }
 
-    // =========================================================================
-    // 4. UI RENDERING
-    // =========================================================================
+    function buildQuizDeck() {
+      const autoDeck = ideas.map((target, idx) => {
+        const others = ideas.filter((_, i) => i !== idx);
+        const distractors = others.sort(() => 0.5 - Math.random()).slice(0, 3).map(o => o.action);
+        const options = [...distractors, target.action];
+        // 결정적 셔플(문제별 일관성 유지)
+        const seed = target.id.split('').reduce((a, c) => a + c.charCodeAt(0), 0);
+        options.sort((a, b) => ((a.length * 13 + seed) % 7) - ((b.length * 13 + seed) % 7));
+        return {
+          id: 'auto_' + target.id,
+          unit: target.unit,
+          points: TAG_POINTS[target.tag] || 3,
+          prompt: `[${target.title}] ${target.trigger}`,
+          choices: options,
+          answerIdx: options.indexOf(target.action),
+          reason: target.logic || target.action
+        };
+      });
+      const all = [...customQuizzes, ...autoDeck];
+      return selectedUnit === '전체' ? all : all.filter(q => q.unit === selectedUnit);
+    }
+
     function renderUnitChips() {
-      const container = document.getElementById('unitChips');
-      container.innerHTML = UNITS.map(unit => {
-        const count = unit === '전체' ? ideas.length : ideas.filter(i => i.unit === unit).length;
-        const active = selectedUnit === unit;
-        return `
-          <button
-            onclick="selectUnit('${unit}')"
-            class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 ${
-              active
-                ? 'bg-slate-900 text-white shadow-xs'
-                : 'bg-white text-slate-600 border border-slate-200/90 hover:bg-slate-50'
-            }"
-          >
-            <span>${unit}</span>
-            <span class="px-1.5 py-0.2 rounded-md text-[10px] ${
-              active ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-500'
-            }">${count}</span>
-          </button>
-        `;
+      const el = document.getElementById('unitChips');
+      el.innerHTML = ['전체', ...units].map(u => {
+        const active = selectedUnit === u;
+        return `<button onclick="selectUnit('${esc(u)}')" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold ${active ? 'bg-slate-900 text-white' : 'bg-white text-slate-600 border border-slate-200'}">${esc(u)}</button>`;
       }).join('');
     }
 
-    function getBadgeStyle(tag) {
-      switch (tag) {
-        case '킬러 발상':
-          return 'bg-rose-50 text-rose-700 border-rose-200';
-        case '실수 주의':
-          return 'bg-amber-50 text-amber-800 border-amber-200';
-        case '실전 필수':
-          return 'bg-indigo-50 text-indigo-700 border-indigo-200';
-        default:
-          return 'bg-slate-100 text-slate-700 border-slate-200';
-      }
+    function selectUnit(u) {
+      selectedUnit = u;
+      quizIndex = 0;
+      renderUnitChips();
+      render();
     }
 
-    function getFilteredIdeas() {
-      return ideas.filter(item => {
-        if (selectedUnit !== '전체' && item.unit !== selectedUnit) return false;
-        if (unmasteredOnly && item.mastered) return false;
-        if (searchQuery.trim() !== '') {
-          const q = searchQuery.toLowerCase();
-          const haystack = `${item.unit} ${item.tag} ${item.title} ${item.trigger} ${item.action} ${item.logic}`.toLowerCase();
-          if (!haystack.includes(q)) return false;
-        }
-        return true;
+    function setViewMode(mode) {
+      viewMode = mode;
+      ['unit', 'flash', 'quiz'].forEach(m => {
+        const btn = document.getElementById('mode' + m[0].toUpperCase() + m.slice(1) + 'Btn');
+        btn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold ' + (m === mode ? 'bg-white text-indigo-700 shadow-sm' : 'text-slate-600');
       });
+      document.getElementById('vaultView').classList.toggle('hidden', mode === 'quiz');
+      document.getElementById('quizView').classList.toggle('hidden', mode !== 'quiz');
+      render();
     }
 
-    function renderCards() {
-      const filtered = getFilteredIdeas();
-      const container = document.getElementById('cardsContainer');
-      const emptyState = document.getElementById('emptyState');
-
-      // Update counters
-      const masteredCount = ideas.filter(i => i.mastered).length;
-      document.getElementById('masteredCount').textContent = masteredCount;
-      document.getElementById('totalCount').textContent = ideas.length;
+    function renderVault() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = ideas.filter(i => {
+        if (selectedUnit !== '전체' && i.unit !== selectedUnit) return false;
+        if (!q) return true;
+        return `${i.unit} ${i.tag} ${i.title} ${i.trigger} ${i.action} ${i.logic}`.toLowerCase().includes(q);
+      });
+      document.getElementById('currentFilterLabel').textContent = selectedUnit;
       document.getElementById('visibleCount').textContent = filtered.length;
-      document.getElementById('currentFilterLabel').textContent =
-        selectedUnit === '전체' ? '전체 단원' : selectedUnit;
 
-      if (filtered.length === 0) {
-        container.innerHTML = '';
-        emptyState.classList.remove('hidden');
-        lucide.createIcons();
+      const container = document.getElementById('cardsContainer');
+      container.innerHTML = `<div class="grid grid-cols-1 lg:grid-cols-2 gap-4">${filtered.map(item => {
+        const expanded = expandedSet.has(item.id);
+        const pts = TAG_POINTS[item.tag] || 3;
+        return `
+          <article class="idea-card bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex gap-1.5 flex-wrap">
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-100 text-slate-700">${esc(item.unit)}</span>
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-indigo-50 text-indigo-700">${esc(item.tag)} · ${pts}점</span>
+              </div>
+              <div class="flex gap-1">
+                <button onclick="openFormModal('${esc(item.id)}')" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+                <button onclick="deleteIdea('${esc(item.id)}')" class="p-1.5 rounded-lg hover:bg-rose-50 text-rose-500"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+              </div>
+            </div>
+            <h3 class="text-base font-extrabold text-slate-900">${esc(item.title)}</h3>
+            <div class="p-3 rounded-xl bg-amber-50/70 border border-amber-200/70 text-xs sm:text-sm"><strong>상황:</strong> ${esc(item.trigger)}</div>
+            ${viewMode === 'unit' ? `<div class="p-3 rounded-xl bg-indigo-50/80 border border-indigo-200/80 text-xs sm:text-sm font-bold text-indigo-950"><strong>행동:</strong> ${esc(item.action)}</div>` : ''}
+            <button onclick="toggleExpand('${esc(item.id)}')" class="w-full py-2 px-3 rounded-xl bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-600 flex justify-between">
+              <span>${viewMode === 'flash' ? '행동 강령 & 해설 보기' : '상세 해설 보기'}</span>
+              <i data-lucide="${expanded ? 'chevron-up' : 'chevron-down'}" class="w-4 h-4"></i>
+            </button>
+            ${expanded ? `<div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs leading-relaxed space-y-1">${viewMode === 'flash' ? `<div class="font-bold text-indigo-900">행동: ${esc(item.action)}</div>` : ''}<div>${item.logic || ''}</div></div>` : ''}
+          </article>`;
+      }).join('')}</div>`;
+    }
+
+    function renderQuiz() {
+      const deck = buildQuizDeck();
+      const maxPts = deck.reduce((s, q) => s + q.points, 0);
+      const earned = deck.reduce((s, q) => s + (quizAttempts[q.id]?.correct ? q.points : 0), 0);
+      document.getElementById('quizScore').textContent = earned;
+      document.getElementById('quizMax').textContent = maxPts;
+
+      const box = document.getElementById('quizCard');
+      if (!deck.length) {
+        box.innerHTML = '<p class="text-sm text-slate-500">이 단원에 테스트 문제가 아직 없어. 아이디어를 추가하거나 커스텀 문제를 만들어봐.</p>';
+        document.getElementById('quizProgress').textContent = '0 / 0';
         return;
       }
-      emptyState.classList.add('hidden');
+      if (quizIndex >= deck.length) quizIndex = 0;
+      const q = deck[quizIndex];
+      const att = quizAttempts[q.id];
+      document.getElementById('quizProgress').textContent = `${quizIndex + 1} / ${deck.length}`;
 
-      // Group by unit when viewing "전체" in Unit mode, otherwise flat list
-      if (viewMode === 'unit' && selectedUnit === '전체') {
-        const grouped = {};
-        UNITS.slice(1).forEach(u => (grouped[u] = []));
-        filtered.forEach(item => {
-          if (!grouped[item.unit]) grouped[item.unit] = [];
-          grouped[item.unit].push(item);
-        });
+      box.innerHTML = `
+        <div class="flex items-center gap-2 mb-3">
+          <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-bold">${esc(q.unit)}</span>
+          <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-extrabold">${q.points}점</span>
+        </div>
+        <h3 class="text-base font-extrabold text-slate-900 mb-4">${esc(q.prompt)}</h3>
+        <div class="space-y-2">
+          ${q.choices.map((c, i) => {
+            const chosen = att?.chosenIdx === i;
+            const cls = chosen ? (att.correct ? 'border-emerald-500 bg-emerald-50 text-emerald-950' : 'border-rose-500 bg-rose-50 text-rose-950') : 'border-slate-200 hover:bg-slate-50';
+            return `<button onclick="answerQuiz('${esc(q.id)}', ${i}, ${q.answerIdx})" class="w-full text-left p-3.5 rounded-xl border text-xs sm:text-sm font-bold ${cls}">${i + 1}. ${esc(c)}</button>`;
+          }).join('')}
+        </div>
+        ${att ? `<div class="mt-4 p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs"><strong>${att.correct ? `정답 (+${q.points}점)` : `오답 · 정답 ${q.answerIdx + 1}번`}</strong>: ${esc(q.reason)}</div>` : ''}
+      `;
+    }
 
-        container.innerHTML = Object.entries(grouped)
-          .filter(([, list]) => list.length > 0)
-          .map(([unitName, list]) => `
-            <section class="space-y-3.5">
-              <div class="flex items-center gap-2.5 pb-1 border-b border-slate-200/80">
-                <span class="w-2.5 h-2.5 rounded-full bg-indigo-600"></span>
-                <h2 class="text-base font-extrabold text-slate-900">${unitName}</h2>
-                <span class="text-xs font-bold text-slate-400">(${list.length})</span>
-              </div>
-              <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                ${list.map(item => renderSingleCard(item)).join('')}
-              </div>
-            </section>
-          `).join('');
+    function answerQuiz(id, chosenIdx, answerIdx) {
+      quizAttempts[id] = { chosenIdx, correct: chosenIdx === answerIdx };
+      saveAll();
+      renderQuiz();
+    }
+
+    function moveQuiz(delta) {
+      const deck = buildQuizDeck();
+      if (!deck.length) return;
+      quizIndex = (quizIndex + delta + deck.length) % deck.length;
+      renderQuiz();
+    }
+
+    function resetQuizAttempts() {
+      quizAttempts = {};
+      saveAll();
+      renderQuiz();
+    }
+
+    function toggleExpand(id) {
+      expandedSet.has(id) ? expandedSet.delete(id) : expandedSet.add(id);
+      renderVault();
+    }
+
+    function expandAll(flag) {
+      expandedSet.clear();
+      if (flag) ideas.forEach(i => expandedSet.add(i.id));
+      renderVault();
+    }
+
+    function openUnitModal() {
+      document.getElementById('unitModal').classList.remove('hidden');
+      renderUnitManageList();
+    }
+    function closeUnitModal() { document.getElementById('unitModal').classList.add('hidden'); }
+    function addCustomUnit() {
+      const inp = document.getElementById('newUnitInput');
+      const val = inp.value.trim();
+      if (!val || units.includes(val)) return;
+      units.push(val);
+      inp.value = '';
+      saveAll();
+      renderUnitChips();
+      renderUnitManageList();
+    }
+    function removeUnit(u) {
+      if (units.length <= 1) return;
+      units = units.filter(x => x !== u);
+      if (selectedUnit === u) selectedUnit = '전체';
+      saveAll();
+      renderUnitChips();
+      renderUnitManageList();
+      render();
+    }
+    function renderUnitManageList() {
+      document.getElementById('unitManageList').innerHTML = units.map(u => `
+        <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold">
+          <span>${esc(u)}</span>
+          <button onclick="removeUnit('${esc(u)}')" class="text-rose-600">삭제</button>
+        </div>
+      `).join('');
+    }
+
+    function openFormModal(id = null) {
+      const sel = document.getElementById('fieldUnit');
+      sel.innerHTML = units.map(u => `<option value="${esc(u)}">${esc(u)}</option>`).join('');
+      document.getElementById('editId').value = id || '';
+      if (id) {
+        const item = ideas.find(i => i.id === id);
+        if (!item) return;
+        sel.value = item.unit;
+        document.getElementById('fieldTag').value = item.tag;
+        document.getElementById('fieldTitle').value = item.title;
+        document.getElementById('fieldTrigger').value = item.trigger;
+        document.getElementById('fieldAction').value = item.action;
+        document.getElementById('fieldLogic').value = item.logic || '';
       } else {
-        container.innerHTML = `
-          <div class="grid grid-cols-1 ${viewMode === 'flash' ? 'md:grid-cols-2' : 'lg:grid-cols-2'} gap-4">
-            ${filtered.map(item => renderSingleCard(item)).join('')}
-          </div>
-        `;
+        document.getElementById('fieldTitle').value = '';
+        document.getElementById('fieldTrigger').value = '';
+        document.getElementById('fieldAction').value = '';
+        document.getElementById('fieldLogic').value = '';
       }
+      document.getElementById('formModal').classList.remove('hidden');
+    }
+    function closeFormModal() { document.getElementById('formModal').classList.add('hidden'); }
+    function saveIdeaForm(e) {
+      e.preventDefault();
+      const id = document.getElementById('editId').value;
+      const payload = {
+        unit: document.getElementById('fieldUnit').value,
+        tag: document.getElementById('fieldTag').value,
+        title: document.getElementById('fieldTitle').value.trim(),
+        trigger: document.getElementById('fieldTrigger').value.trim(),
+        action: document.getElementById('fieldAction').value.trim(),
+        logic: document.getElementById('fieldLogic').value.trim()
+      };
+      if (id) {
+        const idx = ideas.findIndex(i => i.id === id);
+        if (idx !== -1) ideas[idx] = { ...ideas[idx], ...payload };
+      } else {
+        ideas.unshift({ id: 'custom-' + Date.now(), ...payload, mastered: false });
+      }
+      saveAll();
+      closeFormModal();
+      render();
+    }
+    function deleteIdea(id) {
+      ideas = ideas.filter(i => i.id !== id);
+      saveAll();
+      render();
+    }
 
-      // Render icons & KaTeX math
+    function openQuizBuilderModal() {
+      document.getElementById('qzUnit').innerHTML = units.map(u => `<option value="${esc(u)}">${esc(u)}</option>`).join('');
+      document.getElementById('quizBuilderModal').classList.remove('hidden');
+    }
+    function closeQuizBuilderModal() { document.getElementById('quizBuilderModal').classList.add('hidden'); }
+    function addCustomQuiz() {
+      const choices = document.getElementById('qzChoices').value.split('\n').map(s => s.trim()).filter(Boolean);
+      const ans = Number(document.getElementById('qzAnswer').value) - 1;
+      const prompt = document.getElementById('qzPrompt').value.trim();
+      if (!prompt || choices.length < 2 || ans < 0 || ans >= choices.length) return;
+      customQuizzes.unshift({
+        id: 'qz_' + Date.now(),
+        unit: document.getElementById('qzUnit').value,
+        points: Number(document.getElementById('qzPoints').value) || 3,
+        prompt,
+        choices,
+        answerIdx: ans,
+        reason: document.getElementById('qzReason').value.trim()
+      });
+      saveAll();
+      closeQuizBuilderModal();
+      quizIndex = 0;
+      renderQuiz();
+    }
+
+    function openDataModal() { document.getElementById('dataModal').classList.remove('hidden'); }
+    function closeDataModal() { document.getElementById('dataModal').classList.add('hidden'); }
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify({ ideas, units, customQuizzes }, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `math-idea-vault-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+    }
+    function importJSON(ev) {
+      const file = ev.target.files?.[0];
+      if (!file) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          const p = JSON.parse(r.result);
+          if (Array.isArray(p)) ideas = p;
+          else {
+            if (Array.isArray(p.ideas)) ideas = p.ideas;
+            if (Array.isArray(p.units)) units = p.units;
+            if (Array.isArray(p.customQuizzes)) customQuizzes = p.customQuizzes;
+          }
+          saveAll();
+          renderUnitChips();
+          render();
+          closeDataModal();
+        } catch {}
+      };
+      r.readAsText(file);
+    }
+
+    function esc(s) {
+      return String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    function render() {
+      renderVault();
+      renderQuiz();
       lucide.createIcons();
       if (window.renderMathInElement) {
-        renderMathInElement(container, {
-          delimiters: [
-            { left: '$$', right: '$$', display: true },
-            { left: '$', right: '$', display: false }
-          ],
+        renderMathInElement(document.body, {
+          delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }],
           throwOnError: false
         });
       }
     }
 
-    function renderSingleCard(item) {
-      const isExpanded = viewMode === 'unit' ? expandedSet.has(item.id) : expandedSet.has(item.id);
-      const badgeClass = getBadgeStyle(item.tag);
-
-      return `
-        <article class="idea-card bg-white rounded-2xl border ${
-          item.mastered ? 'border-emerald-200/90 bg-emerald-50/10' : 'border-slate-200/90'
-        } shadow-xs overflow-hidden flex flex-col justify-between">
-          <div class="p-4 sm:p-5">
-            <!-- Top Metadata Row -->
-            <div class="flex items-start justify-between gap-2 mb-2.5">
-              <div class="flex flex-wrap items-center gap-1.5">
-                <span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-100 text-slate-600">
-                  ${item.unit}
-                </span>
-                <span class="px-2 py-0.5 rounded-md text-[11px] font-bold border ${badgeClass}">
-                  ${item.tag}
-                </span>
-              </div>
-
-              <!-- Mastered Toggle & Edit/Delete -->
-              <div class="flex items-center gap-1 shrink-0">
-                <button
-                  onclick="toggleMastered('${item.id}')"
-                  class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition flex items-center gap-1 ${
-                    item.mastered
-                      ? 'bg-emerald-100 text-emerald-800 border border-emerald-200'
-                      : 'bg-slate-50 text-slate-500 border border-slate-200 hover:bg-slate-100'
-                  }"
-                  title="체득 완료 체크"
-                >
-                  <i data-lucide="${item.mastered ? 'check-circle-2' : 'circle'}" class="w-3.5 h-3.5"></i>
-                  <span>${item.mastered ? '체득 완료' : '체크'}</span>
-                </button>
-
-                <button onclick="openFormModal('${item.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 transition" title="수정">
-                  <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
-                </button>
-                <button onclick="deleteIdea('${item.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition" title="삭제">
-                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                </button>
-              </div>
-            </div>
-
-            <!-- Card Title -->
-            <h3 class="text-base sm:text-[17px] font-extrabold text-slate-900 leading-snug mb-3.5">
-              ${item.title}
-            </h3>
-
-            <!-- Situation (Trigger) Box -->
-            <div class="p-3 rounded-xl bg-amber-50/70 border border-amber-200/70 mb-2.5">
-              <div class="flex items-center gap-1.5 text-[11px] font-extrabold text-amber-800 uppercase tracking-wide mb-1">
-                <i data-lucide="help-circle" class="w-3.5 h-3.5 text-amber-600"></i>
-                <span>이럴 땐 (상황 · Trigger)</span>
-              </div>
-              <p class="text-xs sm:text-[13.5px] font-medium text-slate-800 leading-relaxed">
-                ${item.trigger}
-              </p>
-            </div>
-
-            <!-- Core Action Box -->
-            <div class="p-3 rounded-xl bg-indigo-50/80 border border-indigo-200/80">
-              <div class="flex items-center gap-1.5 text-[11px] font-extrabold text-indigo-800 uppercase tracking-wide mb-1">
-                <i data-lucide="arrow-right-circle" class="w-3.5 h-3.5 text-indigo-600"></i>
-                <span>이렇게 한다 (행동 강령 · Action)</span>
-              </div>
-              <p class="text-xs sm:text-[13.5px] font-bold text-indigo-950 leading-relaxed">
-                ${item.action}
-              </p>
-            </div>
-
-            <!-- Expandable Detailed Logic & Diagram -->
-            ${
-              (item.logic || item.diagram)
-                ? `
-              <div class="mt-3">
-                <button
-                  onclick="toggleExpand('${item.id}')"
-                  class="w-full py-2 px-3 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-600 text-xs font-bold flex items-center justify-between transition"
-                >
-                  <span class="flex items-center gap-1.5">
-                    <i data-lucide="book-open" class="w-3.5 h-3.5 text-slate-500"></i>
-                    <span>핵심 원리 · 증명 및 그림 보기</span>
-                  </span>
-                  <i data-lucide="${isExpanded ? 'chevron-up' : 'chevron-down'}" class="w-4 h-4"></i>
-                </button>
-
-                ${
-                  isExpanded
-                    ? `
-                  <div class="mt-2.5 p-3.5 rounded-xl bg-slate-50/90 border border-slate-200/80 space-y-3 text-xs sm:text-[13px] text-slate-700 leading-relaxed">
-                    ${item.diagram ? `<div class="py-1">${getDiagramSVG(item.diagram)}</div>` : ''}
-                    ${item.logic ? `<div>${item.logic}</div>` : ''}
-                  </div>
-                `
-                    : ''
-                }
-              </div>
-            `
-                : ''
-            }
-          </div>
-        </article>
-      `;
-    }
-
-    // =========================================================================
-    // 5. INTERACTIONS & CONTROLS
-    // =========================================================================
-    function selectUnit(unit) {
-      selectedUnit = unit;
-      renderUnitChips();
-      renderCards();
-    }
-
-    function setViewMode(mode) {
-      viewMode = mode;
-      const unitBtn = document.getElementById('modeUnitBtn');
-      const flashBtn = document.getElementById('modeFlashBtn');
-      const flashBanner = document.getElementById('flashBanner');
-
-      if (mode === 'unit') {
-        unitBtn.className = 'flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 bg-white text-indigo-700 shadow-sm';
-        flashBtn.className = 'flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900';
-        flashBanner.classList.add('hidden');
-      } else {
-        flashBtn.className = 'flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 bg-white text-amber-700 shadow-sm';
-        unitBtn.className = 'flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900';
-        flashBanner.classList.remove('hidden');
-        expandedSet.clear(); // Collapse details in flash mode for fast self-testing
-      }
-      renderCards();
-    }
-
-    function toggleUnmasteredFilter() {
-      unmasteredOnly = !unmasteredOnly;
-      const btn = document.getElementById('unmasteredOnlyBtn');
-      if (unmasteredOnly) {
-        btn.classList.add('bg-amber-50', 'border-amber-300', 'text-amber-900');
-        btn.classList.remove('bg-white', 'border-slate-200', 'text-slate-600');
-      } else {
-        btn.classList.remove('bg-amber-50', 'border-amber-300', 'text-amber-900');
-        btn.classList.add('bg-white', 'border-slate-200', 'text-slate-600');
-      }
-      renderCards();
-    }
-
-    function toggleExpand(id) {
-      if (expandedSet.has(id)) {
-        expandedSet.delete(id);
-      } else {
-        expandedSet.add(id);
-      }
-      renderCards();
-    }
-
-    function expandAllCards(expand) {
-      if (expand) {
-        getFilteredIdeas().forEach(i => expandedSet.add(i.id));
-      } else {
-        expandedSet.clear();
-      }
-      renderCards();
-    }
-
-    function toggleMastered(id) {
-      const target = ideas.find(i => i.id === id);
-      if (target) {
-        target.mastered = !target.mastered;
-        saveIdeas();
-        renderCards();
-        showToast(target.mastered ? '체득 완료로 표시했습니다!' : '복습 필요 상태로 변경했습니다.');
-      }
-    }
-
-    function clearSearch() {
-      searchQuery = '';
-      const input = document.getElementById('searchInput');
-      input.value = '';
-      document.getElementById('clearSearchBtn').classList.add('hidden');
-      renderCards();
-    }
-
-    function resetFilters() {
-      selectedUnit = '전체';
-      unmasteredOnly = false;
-      const btn = document.getElementById('unmasteredOnlyBtn');
-      btn.classList.remove('bg-amber-50', 'border-amber-300', 'text-amber-900');
-      btn.classList.add('bg-white', 'border-slate-200', 'text-slate-600');
-      clearSearch();
-      renderUnitChips();
-      renderCards();
-    }
-
-    // =========================================================================
-    // 6. ADD / EDIT / DELETE / BACKUP MODALS
-    // =========================================================================
-    function openFormModal(id = null) {
-      const modal = document.getElementById('formModal');
-      const titleEl = document.getElementById('formModalTitle');
-      const form = document.getElementById('ideaForm');
-      form.reset();
-
-      if (id) {
-        const item = ideas.find(i => i.id === id);
-        if (!item) return;
-        titleEl.textContent = '수학 아이디어 수정';
-        document.getElementById('editId').value = item.id;
-        document.getElementById('fieldUnit').value = item.unit;
-        document.getElementById('fieldTag').value = item.tag;
-        document.getElementById('fieldTitle').value = item.title;
-        document.getElementById('fieldTrigger').value = item.trigger;
-        document.getElementById('fieldAction').value = item.action;
-        document.getElementById('fieldLogic').value = (item.logic || '').replace(/<br\/?>/g, '\n').replace(/<[^>]+>/g, '');
-      } else {
-        titleEl.textContent = '새 수학 아이디어 추가';
-        document.getElementById('editId').value = '';
-        if (selectedUnit !== '전체') {
-          document.getElementById('fieldUnit').value = selectedUnit;
-        }
-      }
-      modal.classList.remove('hidden');
-      lucide.createIcons();
-    }
-
-    function closeFormModal() {
-      document.getElementById('formModal').classList.add('hidden');
-    }
-
-    function saveIdeaForm(event) {
-      event.preventDefault();
-      const editId = document.getElementById('editId').value;
-      const unit = document.getElementById('fieldUnit').value;
-      const tag = document.getElementById('fieldTag').value;
-      const title = document.getElementById('fieldTitle').value.trim();
-      const trigger = document.getElementById('fieldTrigger').value.trim();
-      const action = document.getElementById('fieldAction').value.trim();
-      const rawLogic = document.getElementById('fieldLogic').value.trim();
-      const formattedLogic = rawLogic ? rawLogic.replace(/\n/g, '<br/>') : '';
-
-      if (editId) {
-        const idx = ideas.findIndex(i => i.id === editId);
-        if (idx !== -1) {
-          ideas[idx] = {
-            ...ideas[idx],
-            unit,
-            tag,
-            title,
-            trigger,
-            action,
-            logic: formattedLogic
-          };
-          expandedSet.add(editId);
-          showToast('아이디어가 수정되었습니다.');
-        }
-      } else {
-        const newId = 'custom-' + Date.now();
-        ideas.unshift({
-          id: newId,
-          unit,
-          tag,
-          title,
-          trigger,
-          action,
-          logic: formattedLogic,
-          diagram: null,
-          mastered: false
-        });
-        expandedSet.add(newId);
-        showToast('새 아이디어가 아카이브에 추가되었습니다!');
-      }
-
-      saveIdeas();
-      closeFormModal();
-      renderUnitChips();
-      renderCards();
-    }
-
-    async function deleteIdea(id) {
-      const ok = await showConfirm('아이디어 삭제', '이 수학 아이디어를 아카이브에서 삭제할까요?');
-      if (!ok) return;
-      ideas = ideas.filter(i => i.id !== id);
-      expandedSet.delete(id);
-      saveIdeas();
-      renderUnitChips();
-      renderCards();
-      showToast('삭제되었습니다.');
-    }
-
-    function openDataModal() {
-      document.getElementById('dataModal').classList.remove('hidden');
-      lucide.createIcons();
-    }
-
-    function closeDataModal() {
-      document.getElementById('dataModal').classList.add('hidden');
-    }
-
-    function exportJSON() {
-      const blob = new Blob([JSON.stringify(ideas, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      const today = new Date().toISOString().slice(0, 10);
-      a.href = url;
-      a.download = `math-idea-vault-${today}.json`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast('백업 JSON 파일이 다운로드되었습니다.');
-    }
-
-    function importJSON(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function (e) {
-        try {
-          const parsed = JSON.parse(e.target.result);
-          if (!Array.isArray(parsed)) throw new Error('Invalid format');
-          ideas = parsed;
-          saveIdeas();
-          renderUnitChips();
-          renderCards();
-          closeDataModal();
-          showToast(`총 ${ideas.length}개의 아이디어를 성공적으로 복원했습니다!`);
-        } catch (err) {
-          showToast('올바른 백업 JSON 파일이 아닙니다.');
-        }
-      };
-      reader.readAsText(file);
-      event.target.value = '';
-    }
-
-    async function resetToDefaults() {
-      const ok = await showConfirm(
-        '기본 데이터로 초기화',
-        '직접 추가하거나 수정한 내용이 초기화되고 기본 제공 데이터로 복구됩니다. 계속할까요?'
-      );
-      if (!ok) return;
-      ideas = JSON.parse(JSON.stringify(DEFAULT_IDEAS));
-      expandedSet.clear();
-      saveIdeas();
-      renderUnitChips();
-      renderCards();
-      closeDataModal();
-      showToast('기본 데이터로 초기화되었습니다.');
-    }
-
-    // Custom Confirm Dialog Promise
-    function showConfirm(title, message) {
-      document.getElementById('confirmTitle').textContent = title;
-      document.getElementById('confirmMessage').textContent = message;
-      document.getElementById('confirmModal').classList.remove('hidden');
-      return new Promise(resolve => {
-        confirmResolver = resolve;
-      });
-    }
-
-    function closeConfirmModal(result) {
-      document.getElementById('confirmModal').classList.add('hidden');
-      if (confirmResolver) {
-        confirmResolver(result);
-        confirmResolver = null;
-      }
-    }
-
-    // Toast Helper
-    let toastTimer = null;
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      document.getElementById('toastMessage').textContent = msg;
-      toast.classList.remove('translate-y-20', 'opacity-0');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.add('translate-y-20', 'opacity-0');
-      }, 2400);
-    }
-
-    // =========================================================================
-    // 7. INITIALIZATION
-    // =========================================================================
     window.addEventListener('DOMContentLoaded', () => {
-      loadIdeas();
-      // Expand first 2 cards by default for immediate visual richness
-      if (ideas.length > 0) expandedSet.add(ideas[0].id);
-      if (ideas.length > 1) expandedSet.add(ideas[1].id);
-
-      const searchInput = document.getElementById('searchInput');
-      const clearBtn = document.getElementById('clearSearchBtn');
-      searchInput.addEventListener('input', e => {
+      loadAll();
+      document.getElementById('searchInput').addEventListener('input', e => {
         searchQuery = e.target.value;
-        if (searchQuery.length > 0) {
-          clearBtn.classList.remove('hidden');
-        } else {
-          clearBtn.classList.add('hidden');
-        }
-        renderCards();
+        renderVault();
       });
-
       renderUnitChips();
-      // Wait briefly for deferred KaTeX script if needed, then render
-      setTimeout(() => {
-        renderCards();
-      }, 60);
+      setTimeout(render, 80);
     });
   </script>
 </body>
